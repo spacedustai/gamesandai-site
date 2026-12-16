@@ -12,8 +12,8 @@
       content="Two Minute Sports — a two-minute 3D football coaching game."
     />
     <title>Two Minute Sports · Football</title>
-    <script type="module" crossorigin src="./assets/index-DIRZqPHw.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-y1VMeKas.css">
+    <script type="module" crossorigin src="./assets/index-BCj0YKu6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CucOgyx5.css">
   </head>
   <body>
     <main id="app" aria-label="Two Minute Sports coaching game">
@@ -148,6 +148,29 @@
           >PLAY LIVE · WATCH YOUR TEAM EXECUTE</span
         >
       </div>
+      <dialog id="coin-dialog" aria-label="Coin toss" aria-describedby="coin-message">
+        <div class="coin-panel">
+          <div class="coin-stripes" aria-hidden="true"></div>
+          <img class="coin-coach" src="./assets/coach-BmIAZMOG.png" alt="" />
+          <span id="coin-opponent"></span>
+          <img class="coin-title" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAd8AAABACAYAAABbR316AAAD1ElEQVR4Ae3BAY3jVhRA0btfJlDpITCFUMhAGAoOhBrCBkJMYSCsKQRCg+BJgeC2aqVktl0pGWV+bM895xs/ycwD0DF/u4gY+IDMPAAd87eLiIEbZebEMu0iYuB/ZObEA0XEN26QmVvgB48zRsQLM5eZE8u0i4iBG2TmAeiYv11EDHxQZh6AjuUZI+KFG2TmAehYnrEgSZKqKkiSpKoKkiSpqoIkSaqqIEmSqmr4AjJzYpkOmXngYoyIF/RhmTnx3i4iBrRamTmxTIfMPHAxRsQLv5CZEyuXmRMr0WTmxDIdMvPAxRgRL0iSNHMFSZJUVUGSJFVVkCRJVRUkSVJVDdLXts3M37g4R8SAJH2ihsfruU0LdCxTz21aoKOenvt1QMvj7IEz9znyPK/AKxcjMPB19dyvA1oeZw+cuc+Renpu0wIdy9XzHGfq6XmOc8ODRcSeG2TmFuhYoIjYc4PM3AIdlUTEnjtl5hZoeZwhIk5okSJiz50ycwu0PM4QESdmKiL23CAzt0DHQkXEnpWLiD1PUpAkSVUVJElSVQVJklRVg6RrbWb+DrRI0idpkHStBb4jSZ+oIEmSqipIkqSqCpIkqaqCJEmqqiBJkqpqkCTpJ5k5UccuIgaeIDMn6thFxMCVhuc5AT2Pc0aSpAVoeJKIOAF7JEn6YgqSJKmqgiRJqqogSZKqapAk6XkOmXngYoyIF9blkJkHLsYG6Wvp+cd3pHXpee8V2LAuPe+9AhsWqEH6QiJiz18y8zvSikTEniuZ2QIbViQi9lzJzBbYsEAFSZJUVUGSJFVVkCRJVRUkSVJVDU+SmVvgB48zRsQLkqS/jcCJz9cCHc8xAic+Xwt0PFCD9AVFxDeuZOYB6JBWIiLeqCAzt0DHE0TEGxVk5hboeKCCJEmqqiBJkqoqSJKkqgqSJKmqgiRJqqpBEhGxA3b8KzO3wA8k6RMUJElSVQVJklRVQZIkVVWQJElVNTxYZk6sXGZOzFBmTjzfH5nJnXYRMSAtQGZOzFBmTqxcZk6sREGSJFVVkCRJVRUkSVJVBUmSVFVBkiRVVZAkSVU1QM97r8CG+XsDjlyc+bWe916BDfP3Bhy5OCPpXj3vvQIb5u8NOHJxZp3egCMXZ9bnDThycW4iYs+VzGyBDfM3RsTADSJiz5XMbIEN8zdGxICkD4uIPVcyswU2zN8YEQPrN0bEwLqNETFwpSBJkqoqSJKkqgqSJKmqgiRJqqrhv0bgxPwd+bgRODF/R+7Ts0xHfq3nOU5Az+OcWa83YORxznyuETgxf0fu07NMR27Xs0xHfvInAvoTuWwxfjEAAAAASUVORK5CYII=" alt="Coin Toss" />
+          <button class="coin-close" aria-label="Close coin toss"></button>
+          <div class="coin-options">
+            <button data-choice="heads" aria-label="Heads" autofocus>
+              <img class="coin-face" src="./assets/heads-BhjiGoLi.png" alt="" />
+              <img class="coin-label" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAK4AAAAsCAYAAAD8dIM9AAAB6klEQVR4Ae3BYXGkSBgA0DddbWAsxAIWQEIsxMJEAmhqLMTCWkBC7tdVDVlqjnAk25393rug2G/wWLHfIPxpxX6DimT0ztMLLek1KgmhQUkIDUpCaFASQoOSEBqUhNCgJIQGZfW7onOuNyyOuaJzrjcsjrmiU48rOud6w+JOVr8OxbkGzI7pUJxrwOyYDkU9OhTnGjC7k4TQoCSEBiUhNCirz83ak/M9o7M22Xaz9uR8z+isTbbdrD35s27WnpzvGZ07WX1G+w0eK7a9+N1k22i/wWPFthe/m2wb7Td4rPj/RvsNHiu2vfgga9usLrO6zOoyO0kSQoOSEBqUfU4RQgWyz+n9fS7Cd7nYKQmhQUkIDUpCaFD2ObPHet/r3ffrUYR/zdau6Gx7d8yA2Z3scwaPvQt/m8Faj+KLJSE0KAmhQVn4L721TvhunQ+ytr36esV+rx4b/Xy/8OqY0bbRB1nbJnWZPDb6+X5hcsxopySEBiUhNCj72W72m4QjbvabnCT72Ub7TcIRo/0mJ0lCaFASQoOSEBqUta2oS1GXoi7FSbL6XKz1KLb1jhkw2+dirUexrff1LtZ6FNt6X+9irUexrXfMgNmdJIQGJSE0KAmhQRmz88zOt2B2rsVxC2b1WDCrx4LZuRYf/APTtUwe5KqJ1wAAAABJRU5ErkJggg==" alt="" />
+            </button>
+            <button data-choice="tails" aria-label="Tails">
+              <img class="coin-face" src="./assets/tails-D6GuaE_G.png" alt="" />
+              <img class="coin-label" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKQAAAAxCAYAAABUHgKxAAAB70lEQVR4Ae3BYZnqRhQA0MN8Y2AtxEIsJBLWAhZAQrBQC5WQWFgLWEBC+xe2PJiloe9C7zkb6acG9Np8YZGaVemnekza7LFIzYqUAilSCqRIKZCK2e8xSr8yW9ef+MMLqBikaAbrWryIIqVAipQCKVIKpGJxX4dOmyOO3tcJizYnj1nc16HzZjba7DBps8dBerYdJm32OHgBRUqBFCkFUsX0gd66vnBy22BdRxy9hw/01vWFkzNVTD1m6xqxuG22rj0O3kOP2bpGLM4UKQVSpBRIkVIgVQw7lzrr+0Tv0kH6lZ1LnfV9onemimHSbnTb7Lqtfzq4NLrvE1vvb9JudNvsuq1vqtezeJ7Ffb303WIlRUqBFCkFUqQUSBXDRnpnG42KlAIpUgqkSCmQKqYBs/Q7LS59oHfdXx4zYnGmSum60aUBsycrUgqkSCmQKobBpV76P+h9U8Uwa7d32yQ9wxF7j5lcN/mmej0Ht03SMxxx8JhJoyKlQIqUAqlSum6n3cFKqpSum7Q7WEmRUiBFSoEUKQVSvZ7Z88zu67TbYnDf6NLsvk67LQb3jR4zW0kVw8alAbPrBs8zWFeHzs8N1tWh8zMblwbMrhs8ZsTiTJFSIEVKgRQpBVK1OWHR5uTfO2Hx31vEsIjnhMW6Tr75G+OPSmI8P3ONAAAAAElFTkSuQmCC" alt="" />
+            </button>
+          </div>
+          <div id="coin-message" role="status">
+            <span>Choose Heads or Tails<span class="coin-dots" aria-hidden="true">...</span></span>
+            <img src="data:image/png;base64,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" alt="Waiting for Visiting Team" hidden />
+          </div>
+        </div>
+      </dialog>
       <dialog id="play-dialog" aria-labelledby="play-dialog-title">
         <header>
           <button
