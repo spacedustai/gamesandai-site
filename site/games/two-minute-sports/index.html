@@ -12,8 +12,8 @@
       content="Two Minute Sports — a two-minute 3D football coaching game."
     />
     <title>Two Minute Sports · Football</title>
-    <script type="module" crossorigin src="./assets/index-Cv4R-k2b.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BPsnYcIt.css">
+    <script type="module" crossorigin src="./assets/index-CFUwj4FI.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DzfchPY_.css">
   </head>
   <body>
     <main id="app" aria-label="Two Minute Sports coaching game">
@@ -22,9 +22,13 @@
         role="img"
         aria-label="Professional football stadium and twenty-two detailed block-styled football players"
       >
-        <div id="loading" role="status">Opening Sunset Dome…</div>
+        <div id="loading" role="status">Loading stadium…</div>
       </div>
-      <header class="scoreboard" aria-label="Score and situation">
+      <div id="opening-matchup" role="group" aria-label="Opening matchup">
+        <img alt="" /><span>VS</span><img alt="" />
+      </div>
+      <div id="coin-signal" role="status" hidden></div>
+      <header class="scoreboard" hidden aria-label="Score and situation">
         <div class="scoreboard-main">
           <div class="score-team">
             <img class="score-badge" alt="" /><span class="team-label"><span class="full-city"></span><span class="compact-city"></span><small id="timeouts-0" class="timeout-indicator" role="img" aria-label="Home: 1 timeout remaining" title="1 timeout remaining" data-available="true"></small></span><b id="score-0">0</b>
@@ -48,36 +52,28 @@
             ><small id="result-next"></small>
           </div>
         </div>
-        <div class="game-time">
-          <span>Game</span>
-          <b id="game-clock" role="timer" aria-label="Game time remaining">2:00</b>
-          <span id="scrimmage-label" hidden>Scrimmage</span>
-        </div>
         <div class="scoreboard-bottom">
           <span id="coach-role">YOUR TEAM</span>
           <span id="result-score"></span><span class="clock-label">PLAY <b id="play-clock">—</b></span
           ><span id="phase-label">SELECT PLAY</span>
         </div>
       </header>
+      <div class="game-time" hidden>
+        <span class="clock-title">Game Clock</span>
+        <b id="game-clock" role="timer" aria-label="Game time remaining"></b>
+        <svg aria-hidden="true" viewBox="0 0 60 26"><path /></svg>
+        <span id="scrimmage-label" hidden>Scrimmage</span>
+      </div>
       <div class="view-tools">
-        <button id="camera" aria-label="Choose camera view" title="Camera view">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2 6H6V3H16V6H22V20H2ZM7 9V16H9V18H15V16H17V9H15V7H9V9ZM10 10H14V15H10Z"/></svg>
-        </button>
-        <button id="roster-button" aria-label="Open team roster" title="Roster">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M1 3H23V21H1ZM5 7V12H10V7ZM4 14V18H11V14ZM14 7V9H20V7ZM14 11V13H20V11ZM14 15V17H18V15Z"/></svg>
-        </button>
         <button id="field-highlights" hidden aria-label="Open highlights" title="Highlights">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M1 3H23V21H1ZM4 6V9H6V6ZM4 11V14H6V11ZM4 16V18H6V16ZM18 6V9H20V6ZM18 11V14H20V11ZM18 16V18H20V16ZM10 7V17L17 12Z"/></svg>
+          <svg viewBox="0 0 48 48" aria-hidden="true" shape-rendering="crispEdges">
+            <path id="filmstrip" fill="white" fill-rule="evenodd" d="M10 12H38V34H10ZM13 15V19H16V15ZM13 21V25H16V21ZM13 27V31H16V27ZM32 15V19H35V15ZM32 21V25H35V21ZM32 27V31H35V27ZM20 16V30L30 23Z"/>
+          </svg>
         </button>
         <button id="help-button" aria-label="Game menu and help" title="Game menu and help">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4H22V7H2ZM2 11H22V14H2ZM2 18H22V21H2Z"/></svg>
-        </button>
-        <button
-          id="audio-button"
-          aria-label="Mute game sound"
-          title="Mute game sound"
-        >
-          Mute
+          <svg viewBox="0 0 48 48" aria-hidden="true" shape-rendering="crispEdges">
+            <path fill="white" d="M13 14h22v4H13zm0 8h22v4H13zm0 8h22v4H13z"/>
+          </svg>
         </button>
       </div>
       <section
@@ -116,6 +112,7 @@
           >
             Audible
           </button>
+          <button id="rematch" class="secondary" title="Play another game with these teams" hidden>Replay</button>
           <button id="action" class="primary">Choose a play</button
           ><button
             id="subs-toggle"
@@ -311,115 +308,126 @@
           <div id="attribute-graph"></div>
         </section>
       </dialog>
-      <dialog id="audio-settings">
-        <button
-          id="close-audio"
-          class="dialog-close"
-          aria-label="Close sound settings"
-        >
-          Close
-        </button>
-        <p class="eyebrow">SUNSET DOME</p>
-        <h1>Stadium sound.</h1>
-        <p>
-          Recorded cadence, turf, contact and referee sounds. Brief crowd
-          reactions follow the final result; quiet between plays.
-        </p>
-        <button id="sound-toggle" class="primary">Mute sound</button>
-        <label class="audio-volume"
-          >Volume <output id="volume-value">60%</output
-          ><input
-            id="volume"
-            type="range"
-            min="0"
-            max="100"
-            value="60"
-            aria-label="Audio volume"
-        /></label>
-        <label class="narration-setting"
-          ><input id="narration" type="checkbox" /> Optional play-by-play</label
-        >
-        <p id="voice-status" class="help-note">
-          Uses a neutral voice supplied by your browser.
-        </p>
-        <p id="audio-state" role="status" class="help-note">Sound on</p>
-        <button id="preview-audio" class="secondary">Preview sounds</button>
-        <a id="audio-download" hidden>Save this sound preview</a>
-        <details class="help-note">
-          <summary>Sound credits</summary>
-          <p>
-            Material foley and recorded voice:
-            <a
-              href="https://kenney.nl/assets/impact-sounds"
-              target="_blank"
-              rel="noopener"
-              >Kenney</a
-            >, CC0. Short grunts:
-            <a href="https://opengameart.org/content/hurt-sound-effects" target="_blank" rel="noopener">EZduzziteh</a>, CC0. Metal whistle:
-            <a
-              href="https://freesound.org/people/strongbot/sounds/568995/"
-              target="_blank"
-              rel="noopener"
-              >strongbot</a
-            >, CC0. Football Crowd:
-            <a
-              href="https://soundbible.com/1882-Football-Crowd.html"
-              target="_blank"
-              rel="noopener"
-              >GoGo</a
-            >,
-            <a
-              href="https://creativecommons.org/licenses/by/3.0/"
-              target="_blank"
-              rel="noopener"
-              >CC BY3.0</a
-            >; trimmed, filtered and faded.
-          </p>
-        </details>
+      <dialog id="audio-settings" aria-labelledby="sound-title">
+        <div class="coin-panel">
+          <div class="coin-stripes" aria-hidden="true"></div>
+          <button id="close-audio" class="coin-close" aria-label="Close sound settings"></button>
+          <h1 id="sound-title" class="coin-title">Sound settings</h1>
+          <div class="menu-content">
+            <div class="menu-actions">
+              <button id="sound-toggle" class="secondary">Mute sound</button>
+              <button id="preview-audio" class="secondary">Preview sounds</button>
+            </div>
+            <label class="audio-volume"
+              >Volume <output id="volume-value">60%</output
+              ><input
+                id="volume"
+                type="range"
+                min="0"
+                max="100"
+                value="60"
+                aria-label="Audio volume"
+            /></label>
+            <label class="narration-setting"
+              ><input id="narration" type="checkbox" /> Optional play-by-play</label
+            >
+            <p id="voice-status" class="help-note">
+              Uses a neutral voice supplied by your browser.
+            </p>
+            <p id="audio-state" role="status" class="help-note">Sound on</p>
+            <a id="audio-download" hidden>Save this sound preview</a>
+            <details class="help-note">
+              <summary>Sound credits</summary>
+              <p>Recorded cadence, turf, contact and referee sounds. Brief crowd reactions follow the final result. The stadium is quiet between plays.</p>
+              <p>
+                Material foley and recorded voice:
+                <a
+                  href="https://kenney.nl/assets/impact-sounds"
+                  target="_blank"
+                  rel="noopener"
+                  >Kenney</a
+                >, CC0. Short grunts:
+                <a href="https://opengameart.org/content/hurt-sound-effects" target="_blank" rel="noopener">EZduzziteh</a>, CC0. Metal whistle:
+                <a
+                  href="https://freesound.org/people/strongbot/sounds/568995/"
+                  target="_blank"
+                  rel="noopener"
+                  >strongbot</a
+                >, CC0. Football Crowd:
+                <a
+                  href="https://soundbible.com/1882-Football-Crowd.html"
+                  target="_blank"
+                  rel="noopener"
+                  >GoGo</a
+                >,
+                <a
+                  href="https://creativecommons.org/licenses/by/3.0/"
+                  target="_blank"
+                  rel="noopener"
+                  >CC BY3.0</a
+                >; trimmed, filtered and faded.
+              </p>
+            </details>
+          </div>
+        </div>
       </dialog>
 
-      <dialog id="help">
-        <button id="close-help" aria-label="Close help">Close</button>
-        <p class="eyebrow">Two Minute Sports</p>
-        <h1>Game menu</h1>
-        <div class="menu-actions">
-          <button id="open-audio-settings" class="secondary">Sound settings</button>
-          <button id="auto-replay" class="secondary" role="switch" aria-label="Replay all plays" aria-checked="true">Replay all plays · On</button>
-          <button id="celebration-choice" class="secondary">TD celebration</button>
-          <button id="highlights" class="secondary">Highlights</button>
-          <button id="body-editor-button" class="secondary" hidden>Body type editor</button>
-          <button id="change-team" class="secondary">Leave &amp; change team</button>
-          <button id="reset" class="primary">New two-minute game</button>
+      <dialog id="help" aria-labelledby="menu-title">
+        <div class="coin-panel">
+          <div class="coin-stripes" aria-hidden="true"></div>
+          <button id="close-help" class="coin-close" aria-label="Close game menu"></button>
+          <h1 id="menu-title" class="coin-title">Game menu</h1>
+          <div class="menu-content">
+            <fieldset id="weather">
+              <legend>Weather</legend>
+              <label><input type="radio" name="weather" value="sunshine" checked>Sunshine</label>
+              <label><input type="radio" name="weather" value="rain">Rain</label>
+              <label><input type="radio" name="weather" value="snow">Snow</label>
+              <small style="grid-column: 1 / -1">Rain and snow cause more fumbles and drops. Passes, especially deep throws, and kicks are less accurate.</small>
+            </fieldset>
+            <div class="menu-actions">
+              <button id="camera" class="secondary" aria-haspopup="dialog">Choose camera view</button>
+              <button id="auto-replay" class="secondary" role="switch" aria-label="Replay all plays" aria-checked="true">Replay all plays · On</button>
+              <button id="audio-button" class="secondary">Mute game sound</button>
+              <button id="open-audio-settings" class="secondary">Sound settings</button>
+              <button id="celebration-choice" class="secondary">TD Celebrations</button>
+              <button id="highlights" class="secondary">Highlights</button>
+              <button id="roster-button" class="secondary" aria-haspopup="dialog">Roster</button>
+              <button id="body-editor-button" class="secondary" hidden>Body type editor</button>
+              <button id="change-team" class="secondary">Leave &amp; change team</button>
+              <button id="reset" class="primary">New two-minute game</button>
+            </div>
+            <h2>Scrimmage</h2>
+            <div class="menu-actions">
+              <button id="reset-defense" class="secondary">Start on defense</button>
+              <button id="reset-short" class="secondary">Defend 3rd &amp; 3</button>
+            </div>
+            <h2>How to play</h2>
+            <details>
+              <summary>Call a play</summary>
+              <p>Home wears team colors. Visitors wear white. Choose an offensive play or call the defense when your opponent has possession. Tap a call family to see more plays. For a shortcut, hold the family button, drag across a family and release on a play. The QB snaps as soon as the offense is set and the official is clear.</p>
+              <p>Use Audible for two alternate calls during lineup. Audibles keep the play clock running. For substitutions, use Subs after the whistle. Let your player exit and the replacement enter before starting the next call.</p>
+            </details>
+            <details>
+              <summary>Beat the clock</summary>
+              <p>The two-minute clock starts on a kickoff return. It runs between inbounds plays. Incompletions, out of bounds, scores, possession changes, penalties and timeouts stop it until the next snap. A live play finishes at zero. Replay pauses the game clock. Menus keep it running.</p>
+              <p>Opening the first playbook or calling the next play starts a 20-second play clock. It includes play selection, substitutions and formation travel. Run out of time and the official signals delay of game. Use your single timeout to regroup.</p>
+              <p>On defensive offside, the offense may accept the five-yard penalty or keep the result. An accepted penalty can grant an untimed down. An unblocked rusher or imminent contact can stop a play before the snap.</p>
+            </details>
+            <details>
+              <summary>Scoring &amp; overtime</summary>
+              <p>The coin toss winner receives the opening kickoff. A kickoff touchback starts at the 35. Find punts, field goals and the defensive Punt return under Special teams. A fair catch ends the punt without a return.</p>
+              <p>After a touchdown, kick an extra point from the 15 or try for two from the 2. The game clock stops for the try. After a try or field goal, the kickoff units take the field when the replay ends.</p>
+              <p>In overtime, each team gets one untimed drive from the opponent’s 25. The opening kicking team goes first. The game ends after both drives, even on a tie.</p>
+            </details>
+            <details>
+              <summary>Field controls &amp; roster</summary>
+              <p>Drag to rotate the camera. Pinch or scroll to zoom. Open the Game menu and select Choose camera view to switch views. To see player abilities, tap a player or select Roster in the Game menu. Your team and completed lineup changes are saved in this browser.</p>
+              <p>Scoring plays always replay. Turn on Replay all plays to watch every play. Check one or more TD celebrations for a random choice after each touchdown. Uncheck all to turn them off. Highlights saves the last eight touchdowns, interceptions and completed passes gaining at least 20 yards. Watch between plays after the automatic replay, or after the final whistle in online games. Starting a new match clears the gallery.</p>
+              <p id="render-status" class="help-note">Initializing graphics…</p>
+            </details>
+          </div>
         </div>
-        <h2>Scrimmage</h2>
-        <div class="menu-actions">
-          <button id="reset-defense" class="secondary">Start on defense</button>
-          <button id="reset-short" class="secondary">Defend 3rd &amp; 3</button>
-        </div>
-        <h2>How to play</h2>
-        <details>
-          <summary>Call a play</summary>
-          <p>Home wears team colors. Visitors wear white. Choose an offensive play or call the defense when your opponent has possession. Tap a call family to see more plays. For a shortcut, hold the family button, drag across a family and release on a play. The QB snaps as soon as the offense is set and the official is clear.</p>
-          <p>Use Audible for two alternate calls during lineup. Audibles keep the play clock running. For substitutions, use Subs after the whistle. Let your player exit and the replacement enter before starting the next call.</p>
-        </details>
-        <details>
-          <summary>Beat the clock</summary>
-          <p>The two-minute clock starts on a kickoff return. It runs between inbounds plays. Incompletions, out of bounds, scores, possession changes, penalties and timeouts stop it until the next snap. A live play finishes at zero. Replay pauses the game clock. Menus keep it running.</p>
-          <p>Opening the first playbook or calling the next play starts a 20-second play clock. It includes play selection, substitutions and formation travel. Run out of time and the official signals delay of game. Use your single timeout to regroup.</p>
-          <p>On defensive offside, the offense may accept the five-yard penalty or keep the result. An accepted penalty can grant an untimed down. An unblocked rusher or imminent contact can stop a play before the snap.</p>
-        </details>
-        <details>
-          <summary>Scoring &amp; overtime</summary>
-          <p>The coin toss winner receives the opening kickoff. A kickoff touchback starts at the 35. Find punts, field goals and the defensive Punt return under Special teams. A fair catch ends the punt without a return.</p>
-          <p>After a touchdown, kick an extra point from the 15 or try for two from the 2. The game clock stops for the try. After a try or field goal, the kickoff units take the field when the replay ends.</p>
-          <p>In overtime, each team gets one untimed drive from the opponent’s 25. The opening kicking team goes first. The game ends after both drives, even on a tie.</p>
-        </details>
-        <details>
-          <summary>Field controls &amp; roster</summary>
-          <p>Drag to rotate the camera. Pinch or scroll to zoom. The camera button switches views. Tap a player or open Roster to see abilities. Your team and completed lineup changes are saved in this browser.</p>
-          <p>Scoring plays always replay. Turn on Replay all plays to watch every play. Pick a touchdown celebration in this menu. Highlights saves the last eight touchdowns, interceptions and completed passes gaining at least 20 yards. Watch between plays after the automatic replay, or after the final whistle in online games. Starting a new match clears the gallery.</p>
-          <p id="render-status" class="help-note">Initializing graphics…</p>
-        </details>
       </dialog>
     </main>
   </body>
