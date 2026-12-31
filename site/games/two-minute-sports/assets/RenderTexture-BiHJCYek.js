@@ -1,0 +1,1 @@
+import{T as n,s as o}from"./index-C9338qe-.js";function i(s,r){r||(r=0);for(let e=r;e<s.length&&s[e];e++)s[e]=null}class a extends n{static create(r){const{dynamic:e,textureOptions:t,...c}=r;return new a({...t,source:new o(c),dynamic:e??!1})}resize(r,e,t){return this.source.resize(r,e,t),this}}export{a as R,i as c};
